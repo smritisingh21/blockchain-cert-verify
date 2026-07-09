@@ -1,6 +1,7 @@
-// placeholder API service
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:4000'
+import axios from "axios";
 
-export function getBase(){
-  return API_BASE
-}
+const api = axios.create({
+    baseURL: "http://localhost:4000/api/v1",
+});
+
+export default api;

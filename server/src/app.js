@@ -1,11 +1,18 @@
-const express = require('express')
-const certificateRoutes = require('./routes/certificate.routes')
-const verifyRoutes = require('./routes/verify.routes')
+const express = require("express");
+const cors = require("cors");
 
-const app = express()
-app.use(express.json())
+const app = express();
 
-app.use('/api/certificates', certificateRoutes)
-app.use('/api/verify', verifyRoutes)
+app.use(cors());
 
-module.exports = app
+app.use(express.json());
+
+app.get("/", (req, res) => {
+
+    res.json({
+        message: "Certificate Verification API Running"
+    });
+
+});
+
+module.exports = app;
