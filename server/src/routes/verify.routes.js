@@ -1,7 +1,15 @@
-const express = require('express')
-const router = express.Router()
-const controller = require('../controllers/verify.controller')
+const express = require("express");
+const router = express.Router();
+const upload = require("../middlewares/upload.middleware");
+const verifyController = require("../controllers/verify.controller");
+router.post(
 
-router.post('/', controller.verify)
+    "/verify",
 
-module.exports = router
+    upload.single("certificate"),
+
+    verifyController.verifyCertificate
+
+);
+
+module.exports = router;

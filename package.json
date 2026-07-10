@@ -1,6 +1,10 @@
 {
   "name": "blockchain-cert-verify",
   "private": true,
-  "workspaces": ["client", "server", "blockchain"],
+  "workspaces": [
+    "client",
+    "server",
+    "blockchain"
+  ],
   "license": "MIT"
 }

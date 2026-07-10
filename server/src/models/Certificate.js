@@ -1,9 +1,54 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose");
 
-const CertificateSchema = new mongoose.Schema({
-  name: String,
-  hash: String,
-  issuedAt: Date
-})
+const certificateSchema = new mongoose.Schema(
 
-module.exports = mongoose.model('Certificate', CertificateSchema)
+    {
+
+        studentName: {
+            type: String,
+            required: true
+        },
+
+        certificateId: {
+            type: String,
+            required: true,
+            unique: true
+        },
+
+        course: {
+            type: String,
+            required: true
+        },
+
+        issueDate: {
+            type: Date,
+            required: true
+        },
+
+        filePath: {
+            type: String,
+            required: true
+        },
+
+        hash: {
+            type: String,
+            required: true
+        },
+
+        blockchainTransactionHash: {
+            type: String,
+            default: null
+        }
+
+    },
+
+    {
+        timestamps: true
+    }
+
+);
+
+module.exports = mongoose.model(
+    "Certificate",
+    certificateSchema
+);
